@@ -1,475 +1,53 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mis Islas Tomodachi</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  background: #e9f8ff;
-  color: #243447;
-}
-
-header {
-  background: #19b5d8;
-  color: white;
-  padding: 25px;
-  text-align: center;
-}
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  background: #087b9b;
-  padding: 12px;
-}
-
-button {
-  border: none;
-  border-radius: 10px;
-  padding: 11px 15px;
-  cursor: pointer;
-  background: #16a6cc;
-  color: white;
-  font-weight: bold;
-}
-
-button:hover {
-  background: #087b9b;
-}
-
-nav button {
-  background: white;
-  color: #087b9b;
-}
-
-main {
-  max-width: 850px;
-  margin: auto;
-  padding: 20px;
-}
-
-section {
-  display: none;
-}
-
-section.activa {
-  display: block;
-}
-
-.tarjeta {
-  background: white;
-  padding: 18px;
-  margin: 12px 0;
-  border-radius: 15px;
-  box-shadow: 0 3px 9px #0001;
-}
-
-input, select {
-  display: block;
-  width: 100%;
-  padding: 12px;
-  margin: 10px 0;
-  border: 1px solid #aaa;
-  border-radius: 9px;
-}
-
-.eliminar {
-  background: #e75b5b;
-  margin-top: 10px;
-}
-
-small {
-  color: #526477;
-}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#eaf8ff;color:#243447}header{background:#16add0;color:white;text-align:center;padding:24px 12px}header h1{margin:0 0 8px}nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;background:#087b9b;padding:12px}button{border:0;border-radius:10px;padding:10px 14px;background:#16a6cc;color:white;font-weight:bold;cursor:pointer}button:hover{filter:brightness(.9)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffad33;outline-offset:2px}nav button{background:white;color:#075d75}main{max-width:900px;margin:auto;padding:18px}section{display:none}section.activa{display:block}.tarjeta{background:white;padding:18px;margin:12px 0;border-radius:16px;box-shadow:0 3px 10px #0001}input,select{display:block;width:100%;padding:11px;margin:9px 0;border:1px solid #9cb2be;border-radius:9px;font:inherit}label{font-weight:bold}.eliminar{background:#c93446;margin-top:8px}.acciones{display:flex;gap:8px;flex-wrap:wrap}.vacio{color:#536578}small{color:#536578}
 </style>
 </head>
-
 <body>
-
-<header>
-  <h1>🏝️ Mis Islas Tomodachi</h1>
-  <p>Organiza tus islas y sus habitantes</p>
-</header>
-
-<nav>
-  <button onclick="mostrar('islas')">🏝️ Islas</button>
-  <button onclick="mostrar('habitantes')">👥 Habitantes</button>
-  <button onclick="mostrar('relaciones')">❤️ Relaciones</button>
-  <button onclick="mostrar('tareas')">📋 Tareas</button>
-</nav>
-
+<header><h1>🏝️ Mis Islas Tomodachi</h1><p>Organiza tus islas y sus habitantes</p></header>
+<nav><button type="button" data-seccion="islas">🏝️ Islas</button><button type="button" data-seccion="habitantes">👥 Habitantes</button><button type="button" data-seccion="relaciones">❤️ Relaciones</button><button type="button" data-seccion="tareas">📋 Tareas</button></nav>
 <main>
-
-<label for="islaActual">Isla seleccionada:</label>
-<select id="islaActual" onchange="seleccionarIsla()"></select>
-
-<section id="islas" class="activa">
-  <h2>🏝️ Mis islas</h2>
-
-  <div class="tarjeta">
-    <input id="nombreIsla" placeholder="Nombre de la isla">
-    <button onclick="crearIsla()">Crear isla</button>
-  </div>
-
-  <div id="listaIslas"></div>
-</section>
-
-<section id="habitantes">
-  <h2>👥 Habitantes</h2>
-
-  <div class="tarjeta">
-    <input id="nombreHabitante" placeholder="Nombre del personaje">
-    <input id="vivienda" placeholder="Vivienda o apartamento">
-    <input id="personalidad" placeholder="Personalidad">
-    <button onclick="crearHabitante()">Añadir habitante</button>
-  </div>
-
-  <div id="listaHabitantes"></div>
-</section>
-
-<section id="relaciones">
-  <h2>❤️ Relaciones</h2>
-
-  <div class="tarjeta">
-    <input id="persona1" placeholder="Primer personaje">
-    <input id="persona2" placeholder="Segundo personaje">
-
-    <select id="tipoRelacion">
-      <option>Amigos</option>
-      <option>Mejores amigos</option>
-      <option>Pareja</option>
-      <option>Familiares</option>
-      <option>Conocidos</option>
-    </select>
-
-    <button onclick="crearRelacion()">Guardar relación</button>
-  </div>
-
-  <div id="listaRelaciones"></div>
-</section>
-
-<section id="tareas">
-  <h2>📋 Tareas pendientes</h2>
-
-  <div class="tarjeta">
-    <input id="nuevaTarea" placeholder="Escribe una tarea">
-    <button onclick="crearTarea()">Añadir tarea</button>
-  </div>
-
-  <div id="listaTareas"></div>
-</section>
-
+<label for="islaActual">Isla seleccionada:</label><select id="islaActual"></select>
+<section id="islas" class="activa"><h2>🏝️ Mis islas</h2><div class="tarjeta"><label for="nombreIsla">Nombre de la isla</label><input id="nombreIsla" maxlength="80" placeholder="Por ejemplo: Isla Paraíso"><button id="crearIsla" type="button">Crear isla</button></div><div id="listaIslas"></div><div class="tarjeta"><h2>💰 Dinero de la isla</h2><label for="cantidadDinero">Cantidad</label><input id="cantidadDinero" type="number" min="0" max="999999999999" step="1" placeholder="Cantidad de dinero"><button id="guardarDinero" type="button">Guardar dinero</button><h3 id="dineroActual">💰 0</h3></div></section>
+<section id="habitantes"><h2>👥 Habitantes</h2><div class="tarjeta"><label for="nombreHabitante">Nombre</label><input id="nombreHabitante" maxlength="80" placeholder="Nombre del personaje"><label for="vivienda">Vivienda</label><input id="vivienda" maxlength="80" placeholder="Vivienda o apartamento"><label for="personalidad">Personalidad</label><input id="personalidad" maxlength="80" placeholder="Personalidad"><label for="cumpleanos">Cumpleaños</label><input id="cumpleanos" type="date"><label for="comidaFavorita">Comida favorita</label><input id="comidaFavorita" maxlength="100" placeholder="🍕 Comida favorita"><label for="comidaOdiada">Comida que odia</label><input id="comidaOdiada" maxlength="100" placeholder="🤢 Comida que odia"><button id="crearHabitante" type="button">Añadir habitante</button></div><label for="buscarHabitante">🔍 Buscar habitante</label><input id="buscarHabitante" placeholder="Escribe un nombre"><div id="listaHabitantes"></div></section>
+<section id="relaciones"><h2>❤️ Relaciones</h2><div class="tarjeta"><label for="persona1">Primer personaje</label><input id="persona1" maxlength="80" placeholder="Primer personaje"><label for="persona2">Segundo personaje</label><input id="persona2" maxlength="80" placeholder="Segundo personaje"><label for="tipoRelacion">Tipo de relación</label><select id="tipoRelacion"><option>Amigos</option><option>Mejores amigos</option><option>Pareja</option><option>Familiares</option><option>Conocidos</option></select><button id="crearRelacion" type="button">Guardar relación</button></div><div id="listaRelaciones"></div></section>
+<section id="tareas"><h2>📋 Tareas pendientes</h2><div class="tarjeta"><label for="nuevaTarea">Nueva tarea</label><input id="nuevaTarea" maxlength="200" placeholder="Escribe una tarea"><button id="crearTarea" type="button">Añadir tarea</button></div><div id="listaTareas"></div></section>
+<p><small>Los datos se guardan solo en este navegador. No se sincronizan con GitHub ni con otros dispositivos.</small></p>
 </main>
-
 <script>
-let islas = [];
-let seleccionada = 0;
-
-try {
-  const datos = JSON.parse(
-    localStorage.getItem("tomodachi_islas")
-  );
-
-  if (Array.isArray(datos)) {
-    islas = datos;
-  }
-
-  const indice = Number(
-    localStorage.getItem("tomodachi_seleccionada")
-  );
-
-  if (Number.isInteger(indice)) {
-    seleccionada = indice;
-  }
-} catch (error) {
-  console.log("No se pudieron cargar los datos.");
-}
-
-function guardar() {
-  localStorage.setItem(
-    "tomodachi_islas",
-    JSON.stringify(islas)
-  );
-
-  localStorage.setItem(
-    "tomodachi_seleccionada",
-    seleccionada
-  );
-}
-
-function mostrar(id) {
-  document.querySelectorAll("section").forEach(s => {
-    s.classList.remove("activa");
-  });
-
-  document.getElementById(id).classList.add("activa");
-}
-
-function isla() {
-  return islas[seleccionada];
-}
-
-function crearIsla() {
-  const nombre = document.getElementById("nombreIsla")
-    .value.trim();
-
-  if (!nombre) {
-    alert("Escribe el nombre de la isla.");
-    return;
-  }
-
-  islas.push({
-    nombre: nombre,
-    habitantes: [],
-    relaciones: [],
-    tareas: []
-  });
-
-  seleccionada = islas.length - 1;
-  document.getElementById("nombreIsla").value = "";
-
-  guardar();
-  actualizar();
-}
-
-function seleccionarIsla() {
-  seleccionada = Number(
-    document.getElementById("islaActual").value
-  );
-
-  guardar();
-  actualizar();
-}
-
-function eliminarIsla(indice) {
-  if (!confirm("¿Eliminar esta isla y todos sus datos?")) {
-    return;
-  }
-
-  islas.splice(indice, 1);
-  seleccionada = 0;
-
-  guardar();
-  actualizar();
-}
-
-function crearHabitante() {
-  if (!isla()) return;
-
-  const nombre = document.getElementById("nombreHabitante")
-    .value.trim();
-
-  if (!nombre) {
-    alert("Escribe un nombre.");
-    return;
-  }
-
-  isla().habitantes.push({
-    nombre: nombre,
-    vivienda: document.getElementById("vivienda").value,
-    personalidad: document.getElementById("personalidad").value
-  });
-
-  document.getElementById("nombreHabitante").value = "";
-  document.getElementById("vivienda").value = "";
-  document.getElementById("personalidad").value = "";
-
-  guardar();
-  actualizar();
-}
-
-function crearRelacion() {
-  if (!isla()) return;
-
-  const a = document.getElementById("persona1").value.trim();
-  const b = document.getElementById("persona2").value.trim();
-
-  if (!a || !b) {
-    alert("Escribe los dos personajes.");
-    return;
-  }
-
-  isla().relaciones.push({
-    a: a,
-    b: b,
-    tipo: document.getElementById("tipoRelacion").value
-  });
-
-  document.getElementById("persona1").value = "";
-  document.getElementById("persona2").value = "";
-
-  guardar();
-  actualizar();
-}
-
-function crearTarea() {
-  if (!isla()) return;
-
-  const texto = document.getElementById("nuevaTarea")
-    .value.trim();
-
-  if (!texto) return;
-
-  isla().tareas.push({
-    texto: texto,
-    hecha: false
-  });
-
-  document.getElementById("nuevaTarea").value = "";
-
-  guardar();
-  actualizar();
-}
-
-function completarTarea(indice) {
-  isla().tareas[indice].hecha =
-    !isla().tareas[indice].hecha;
-
-  guardar();
-  actualizar();
-}
-
-function eliminarElemento(tipo, indice) {
-  if (!isla()) return;
-
-  isla()[tipo].splice(indice, 1);
-
-  guardar();
-  actualizar();
-}
-
-function tarjeta(titulo, detalles, accion) {
-  const div = document.createElement("div");
-  div.className = "tarjeta";
-
-  const h3 = document.createElement("h3");
-  h3.textContent = titulo;
-  div.appendChild(h3);
-
-  detalles.forEach(texto => {
-    const p = document.createElement("p");
-    p.textContent = texto;
-    div.appendChild(p);
-  });
-
-  const boton = document.createElement("button");
-  boton.className = "eliminar";
-  boton.textContent = "Eliminar";
-  boton.addEventListener("click", accion);
-
-  div.appendChild(boton);
-  return div;
-}
-
-function actualizar() {
-  const selector = document.getElementById("islaActual");
-  selector.replaceChildren();
-
-  if (seleccionada >= islas.length) {
-    seleccionada = 0;
-  }
-
-  islas.forEach((item, i) => {
-    const opcion = document.createElement("option");
-    opcion.value = i;
-    opcion.textContent = item.nombre;
-    selector.appendChild(opcion);
-  });
-
-  selector.value = seleccionada;
-  selector.disabled = islas.length === 0;
-
-  const listaIslas = document.getElementById("listaIslas");
-  const listaHabitantes = document.getElementById("listaHabitantes");
-  const listaRelaciones = document.getElementById("listaRelaciones");
-  const listaTareas = document.getElementById("listaTareas");
-
-  listaIslas.replaceChildren();
-  listaHabitantes.replaceChildren();
-  listaRelaciones.replaceChildren();
-  listaTareas.replaceChildren();
-
-  islas.forEach((item, i) => {
-    listaIslas.appendChild(
-      tarjeta(
-        "🏝️ " + item.nombre,
-        ["Habitantes: " + item.habitantes.length],
-        () => eliminarIsla(i)
-      )
-    );
-  });
-
-  if (!isla()) {
-    guardar();
-    return;
-  }
-
-  isla().habitantes.forEach((h, i) => {
-    listaHabitantes.appendChild(
-      tarjeta(
-        "👤 " + h.nombre,
-        [
-          "🏠 Vivienda: " + (h.vivienda || "Sin asignar"),
-          "⭐ Personalidad: " + (h.personalidad || "Sin indicar")
-        ],
-        () => eliminarElemento("habitantes", i)
-      )
-    );
-  });
-
-  isla().relaciones.forEach((r, i) => {
-    listaRelaciones.appendChild(
-      tarjeta(
-        "❤️ " + r.a + " y " + r.b,
-        ["Relación: " + r.tipo],
-        () => eliminarElemento("relaciones", i)
-      )
-    );
-  });
-
-  isla().tareas.forEach((t, i) => {
-    const div = document.createElement("div");
-    div.className = "tarjeta";
-
-    const texto = document.createElement("p");
-    texto.textContent = (t.hecha ? "✅ " : "⬜ ") + t.texto;
-
-    const completar = document.createElement("button");
-    completar.textContent = t.hecha
-      ? "Marcar pendiente"
-      : "Completar";
-
-    completar.addEventListener("click", () => {
-      completarTarea(i);
-    });
-
-    const eliminar = document.createElement("button");
-    eliminar.className = "eliminar";
-    eliminar.textContent = "Eliminar";
-
-    eliminar.addEventListener("click", () => {
-      eliminarElemento("tareas", i);
-    });
-
-    div.append(texto, completar, " ", eliminar);
-    listaTareas.appendChild(div);
-  });
-
-  guardar();
-}
-
-actualizar();
+'use strict';
+const $=id=>document.getElementById(id);
+let islas=[];let seleccionada=0;
+try{const datos=JSON.parse(localStorage.getItem('tomodachi_islas'));if(Array.isArray(datos))islas=datos.filter(x=>x&&typeof x==='object').map(x=>({nombre:String(x.nombre||'Sin nombre'),habitantes:Array.isArray(x.habitantes)?x.habitantes:[],relaciones:Array.isArray(x.relaciones)?x.relaciones:[],tareas:Array.isArray(x.tareas)?x.tareas:[],dinero:Number.isFinite(Number(x.dinero))?Math.max(0,Number(x.dinero)):0}));const n=Number(localStorage.getItem('tomodachi_seleccionada'));if(Number.isInteger(n)&&n>=0)seleccionada=n;}catch(e){console.warn('No se pudieron leer los datos guardados.',e)}
+function guardar(){try{localStorage.setItem('tomodachi_islas',JSON.stringify(islas));localStorage.setItem('tomodachi_seleccionada',String(seleccionada))}catch(e){alert('No se pudieron guardar los datos en este navegador.')}}
+function isla(){return islas[seleccionada]||null}
+function texto(id){return $(id).value.trim()}
+function limpiar(...ids){ids.forEach(id=>$(id).value='')}
+function exigirIsla(){if(!isla()){alert('Primero crea una isla.');return false}return true}
+function crearIsla(){const nombre=texto('nombreIsla');if(!nombre){alert('Escribe el nombre de la isla.');return}islas.push({nombre,habitantes:[],relaciones:[],tareas:[],dinero:0});seleccionada=islas.length-1;limpiar('nombreIsla');guardar();actualizar()}
+function eliminarIsla(i){if(!confirm('¿Eliminar esta isla y todos sus datos?'))return;islas.splice(i,1);seleccionada=Math.min(seleccionada,islas.length-1);if(seleccionada<0)seleccionada=0;guardar();actualizar()}
+function crearHabitante(){if(!exigirIsla())return;const nombre=texto('nombreHabitante');if(!nombre){alert('Escribe un nombre.');return}isla().habitantes.push({nombre,vivienda:texto('vivienda'),personalidad:texto('personalidad'),cumpleanos:$('cumpleanos').value,comidaFavorita:texto('comidaFavorita'),comidaOdiada:texto('comidaOdiada')});limpiar('nombreHabitante','vivienda','personalidad','cumpleanos','comidaFavorita','comidaOdiada');guardar();actualizar()}
+function crearRelacion(){if(!exigirIsla())return;const a=texto('persona1'),b=texto('persona2');if(!a||!b){alert('Escribe los dos personajes.');return}isla().relaciones.push({a,b,tipo:$('tipoRelacion').value});limpiar('persona1','persona2');guardar();actualizar()}
+function crearTarea(){if(!exigirIsla())return;const t=texto('nuevaTarea');if(!t)return;isla().tareas.push({texto:t,hecha:false});limpiar('nuevaTarea');guardar();actualizar()}
+function guardarDinero(){if(!exigirIsla())return;const entrada=$('cantidadDinero').value.trim(),n=Number(entrada);if(entrada===''||!Number.isSafeInteger(n)||n<0){alert('Introduce una cantidad entera válida, igual o mayor que cero.');return}isla().dinero=n;guardar();actualizar()}
+function eliminarElemento(tipo,i){if(!exigirIsla())return;isla()[tipo].splice(i,1);guardar();actualizar()}
+function boton(etiqueta,accion,clase=''){const b=document.createElement('button');b.type='button';b.textContent=etiqueta;if(clase)b.className=clase;b.addEventListener('click',accion);return b}
+function tarjeta(titulo,detalles,accion){const div=document.createElement('article');div.className='tarjeta';const h=document.createElement('h3');h.textContent=titulo;div.append(h);detalles.forEach(d=>{const p=document.createElement('p');p.textContent=d;div.append(p)});div.append(boton('Eliminar',accion,'eliminar'));return div}
+function vacio(contenedor,mensaje){const p=document.createElement('p');p.className='vacio';p.textContent=mensaje;contenedor.append(p)}
+function actualizar(){if(seleccionada>=islas.length)seleccionada=0;const selector=$('islaActual');selector.replaceChildren();islas.forEach((x,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=x.nombre;selector.append(o)});selector.disabled=!islas.length;if(islas.length)selector.value=String(seleccionada);
+const li=$('listaIslas'),lh=$('listaHabitantes'),lr=$('listaRelaciones'),lt=$('listaTareas');[li,lh,lr,lt].forEach(e=>e.replaceChildren());
+islas.forEach((x,i)=>li.append(tarjeta('🏝️ '+x.nombre,['Habitantes: '+x.habitantes.length],()=>eliminarIsla(i))));if(!islas.length)vacio(li,'Todavía no has creado ninguna isla.');
+const actual=isla();$('cantidadDinero').disabled=!actual;$('guardarDinero').disabled=!actual;$('dineroActual').textContent='💰 '+(actual?actual.dinero:0);$('cantidadDinero').value=actual?String(actual.dinero):'';
+if(!actual){vacio(lh,'Crea una isla para añadir habitantes.');vacio(lr,'Crea una isla para añadir relaciones.');vacio(lt,'Crea una isla para añadir tareas.');return}
+const busqueda=texto('buscarHabitante').toLocaleLowerCase('es');let encontrados=0;actual.habitantes.forEach((h,i)=>{if(!String(h.nombre||'').toLocaleLowerCase('es').includes(busqueda))return;encontrados++;lh.append(tarjeta('👤 '+(h.nombre||'Sin nombre'),['🏠 Vivienda: '+(h.vivienda||'Sin asignar'),'⭐ Personalidad: '+(h.personalidad||'Sin indicar'),'🎂 Cumpleaños: '+(h.cumpleanos||'Sin indicar'),'🍕 Comida favorita: '+(h.comidaFavorita||'Sin indicar'),'🤢 Comida odiada: '+(h.comidaOdiada||'Sin indicar')],()=>eliminarElemento('habitantes',i)))});if(!encontrados)vacio(lh,'No hay habitantes que coincidan.');
+actual.relaciones.forEach((r,i)=>lr.append(tarjeta('❤️ '+r.a+' y '+r.b,['Relación: '+r.tipo],()=>eliminarElemento('relaciones',i))));if(!actual.relaciones.length)vacio(lr,'Todavía no hay relaciones.');
+actual.tareas.forEach((t,i)=>{const div=document.createElement('article');div.className='tarjeta';const p=document.createElement('p');p.textContent=(t.hecha?'✅ ':'⬜ ')+t.texto;const acciones=document.createElement('div');acciones.className='acciones';acciones.append(boton(t.hecha?'Marcar pendiente':'Completar',()=>{t.hecha=!t.hecha;guardar();actualizar()}),boton('Eliminar',()=>eliminarElemento('tareas',i),'eliminar'));div.append(p,acciones);lt.append(div)});if(!actual.tareas.length)vacio(lt,'Todavía no hay tareas.');}
+document.querySelectorAll('[data-seccion]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('main section').forEach(s=>s.classList.remove('activa'));$(b.dataset.seccion).classList.add('activa')}));
+$('islaActual').addEventListener('change',e=>{seleccionada=Number(e.target.value);guardar();actualizar()});$('crearIsla').addEventListener('click',crearIsla);$('crearHabitante').addEventListener('click',crearHabitante);$('crearRelacion').addEventListener('click',crearRelacion);$('crearTarea').addEventListener('click',crearTarea);$('guardarDinero').addEventListener('click',guardarDinero);$('buscarHabitante').addEventListener('input',actualizar);actualizar();
 </script>
-
 </body>
 </html>
